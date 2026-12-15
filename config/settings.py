@@ -169,7 +169,7 @@ CELERY_TASK_TRACK_STARTED = True
 # Максимальное время на выполнение задачи
 CELERY_TASK_TIME_LIMIT = 30 * 60
 
-CELERY_BEAT_SCHEDULE = {}
+CELERY_BEAT_SCHEDULE = {'send-habit-reminders': {'task': 'habits.tasks.send_habit_reminders', 'schedule': timedelta(minutes=1)}}
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
