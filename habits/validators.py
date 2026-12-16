@@ -1,7 +1,9 @@
 from rest_framework.serializers import ValidationError
 
+
 class RelatedHabitRewardValidator:
     """Исключает одновременный выбор связанной привычки и указания вознаграждения"""
+
     def __call__(self, value):
         related_habit = value.get("related_habit")
         reward = value.get("reward")
@@ -11,6 +13,7 @@ class RelatedHabitRewardValidator:
 
 class DurationValidator:
     """Время выполнения не больше 120 секунд"""
+
     def __init__(self, field):
         self.field = field
 
@@ -22,6 +25,7 @@ class DurationValidator:
 
 class RelatedHabitPleasantValidator:
     """Cвязанные привычки это привычки с признаком приятной привычки"""
+
     def __call__(self, value):
         related_habit = value.get("related_habit")
 
@@ -31,6 +35,7 @@ class RelatedHabitPleasantValidator:
 
 class RelatedHabitRewardPleasantValidator:
     """У приятной привычки нет вознаграждения или связанной привычки"""
+
     def __call__(self, value):
         related_habit = value.get("related_habit")
         is_pleasant = value.get("is_pleasant")
@@ -41,10 +46,11 @@ class RelatedHabitRewardPleasantValidator:
 
 class PeriodicityValidator:
     """Нельзя выполнять привычку реже, чем 1 раз в 7 дней"""
+
     def __init__(self, field):
         self.field = field
 
     def __call__(self, value):
         periodicity = value.get(self.field)
         if periodicity is not None and (periodicity < 1 or periodicity > 7):
-            raise ValidationError("Это ошибка: нельзя выполнять привычку реже, чем 1 раз в 7 дней" )
+            raise ValidationError("Это ошибка: нельзя выполнять привычку реже, чем 1 раз в 7 дней")
